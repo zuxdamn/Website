@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZUXXZY OFFICIAL STORE</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+video{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+filter:blur(6px) brightness(40%);
+z-index:-1;
+}
+
+.container{
+padding:20px;
+}
+
+h1{
+font-size:35px;
+font-weight:bold;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.card{
+background:rgba(0,0,0,0.7);
+padding:20px;
+border-radius:15px;
+}
+
+button{
+background:#00ff9d;
+border:none;
+padding:10px 20px;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.formbox{
+background:white;
+color:black;
+max-width:400px;
+margin:auto;
+padding:20px;
+border-radius:15px;
+margin-top:40px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+.total{
+background:#eef1ff;
+padding:15px;
+border-radius:10px;
+}
+
+.buybtn{
+width:100%;
+padding:15px;
+background:#5a67ff;
+color:white;
+font-weight:bold;
+border:none;
+border-radius:10px;
+}
+
+.qris{
+display:none;
+margin-top:20px;
+}
+
+.rgb{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+border:4px solid;
+border-image:linear-gradient(90deg,red,orange,yellow,green,blue,purple,red)1;
+animation:rgb 5s linear infinite;
+pointer-events:none;
+}
+
+@keyframes rgb{
+0%{filter:hue-rotate(0deg);}
+100%{filter:hue-rotate(360deg);}
+}
+
+.mutiara{
+margin-top:60px;
+background:rgba(0,0,0,0.6);
+padding:25px;
+border-radius:15px;
+font-style:italic;
+line-height:1.6;
+font-size:17px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="rgb"></div>
+
+<video autoplay muted loop>
+<source src="https://files.catbox.moe/igv9fj.mp4">
+</video>
+
+<div class="container">
+
+<h1>ZUXXZY OFFICIAL STORE JASTEB</h1>
+
+<h2>MENU JASTEB</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>PT JASTEB</h3>
+<p>Harga 3K</p>
+<button onclick="pilih(3000,'PT JASTEB')">Beli</button>
+</div>
+
+<div class="card">
+<h3>ADMIN JASTEB</h3>
+<p>Harga 5K</p>
+<button onclick="pilih(5000,'ADMIN JASTEB')">Beli</button>
+</div>
+
+<div class="card">
+<h3>OWNER JASTEB</h3>
+<p>Harga 8K</p>
+<button onclick="pilih(8000,'OWNER JASTEB')">Beli</button>
+</div>
+
+</div>
+
+<h2>PAKET RESULT</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>100 RESULT</h3>
+<p>2K</p>
+<button onclick="pilih(2000,'100 RESULT')">Beli</button>
+</div>
+
+<div class="card">
+<h3>300 RESULT</h3>
+<p>4K</p>
+<button onclick="pilih(4000,'300 RESULT')">Beli</button>
+</div>
+
+<div class="card">
+<h3>500 RESULT</h3>
+<p>6K</p>
+<button onclick="pilih(6000,'500 RESULT')">Beli</button>
+</div>
+
+</div>
+
+<div class="formbox">
+
+<h2>ISI EMAIL ANDA</h2>
+
+<input id="email" placeholder="nama@email.com">
+
+<div class="total">
+<h3>TOTAL PEMBAYARAN</h3>
+<h1 id="harga">Rp 0</h1>
+</div>
+
+<button class="buybtn" onclick="bayar()">LANJUT PEMBAYARAN</button>
+
+<div class="qris" id="qris">
+
+<h3>Pembayaran</h3>
+
+<img src="https://files.catbox.moe/gr2mzn.jpg" width="200">
+
+<p>DANA : 082125139550</p>
+<p>GOPAY : 082125139550</p>
+
+<button onclick="chat()">Chat Admin</button>
+
+</div>
+
+</div>
+
+<!-- KATA MUTIARA -->
+
+<div class="mutiara">
+<h2>Kata Kata Mutiara</h2>
+<p id="katamutiara"></p>
+</div>
+
+</div>
+
+<script>
+
+let harga=0
+let paket=""
+
+function pilih(h,p){
+
+harga=h
+paket=p
+
+document.getElementById("harga").innerHTML="Rp "+h
+
+}
+
+function bayar(){
+
+if(harga==0){
+alert("Pilih paket dulu")
+return
+}
+
+document.getElementById("qris").style.display="block"
+
+}
+
+function chat(){
+
+let email=document.getElementById("email").value
+
+let pesan="Halo admin saya order jasteb%0AEmail:"+email+"%0APaket:"+paket+"%0AHarga:Rp"+harga
+
+window.open("https://wa.me/628987616045?text="+pesan)
+
+}
+
+/* MUTIARA */
+
+let mutiara=[
+
+"Kesuksesan bukanlah sesuatu yang datang secara tiba-tiba. Kesuksesan adalah hasil dari kerja keras, kesabaran, dan keberanian untuk terus mencoba walaupun berkali-kali mengalami kegagalan. Orang yang berhasil adalah orang yang tidak pernah menyerah.",
+
+"Jangan pernah meremehkan langkah kecil yang kamu lakukan hari ini, karena langkah kecil yang dilakukan secara konsisten akan membawa perubahan besar di masa depan.",
+
+"Dalam hidup akan selalu ada rintangan dan kesulitan, tetapi justru dari situlah kita belajar menjadi lebih kuat, lebih sabar, dan lebih bijaksana.",
+
+"Setiap orang memiliki waktunya masing-masing untuk berhasil. Jangan iri melihat kesuksesan orang lain, fokuslah pada usaha dan perkembangan diri sendiri."
+
+]
+
+let index=0
+
+function gantiMutiara(){
+
+document.getElementById("katamutiara").innerText=mutiara[index]
+
+index++
+
+if(index>=mutiara.length){
+index=0
+}
+
+}
+
+gantiMutiara()
+
+setInterval(gantiMutiara,60000)
+
+</script>
+
+</body>
+</html>
